@@ -115,7 +115,9 @@ Lors de l'autorisation OAuth, ne sélectionner que le compte Cloudflare concern�
 
 ## 8. Relevé DNS de `imdtransport.fr` (27/11/2026, lecture seule)
 
-**Le domaine n'est pas dans le compte Hostinger connecté** (qui contient villanawal.com, stravion.fr, bloomly.fr, ainboxstockage.fr). Registre public (RDAP Afnic) : bureau d'enregistrement **Hostinger operations UAB**, créé le 24/11/2026, expire le 24/11/2029, statut actif (période d'ajout). Il est donc géré depuis **un autre compte Hostinger**, auquel il faut accéder pour l'export officiel de la zone.
+**Confirmé le 29/11/2026 dans le compte Hostinger titulaire** (qui ne contient que `imdtransport.fr`) : bureau d'enregistrement Hostinger, créé le 24/11/2026, expire le 24/11/2029, renouvellement automatique actif. Le premier relevé du 27/11 avait été fait depuis un autre compte Hostinger. Export conservé : `docs/dns/imdtransport.fr-hostinger-2026-11-29.zone`.
+
+Éditeur DNS Hostinger : **2 enregistrements seulement**, identiques au relevé public ci-dessous. Aucune redirection Hostinger, aucune clé DNSSEC, historique : 2 mises à jour le 24/11/2026.
 
 Relevé public (Google Public DNS), non exhaustif : un sous-domaine non interrogé ne peut pas être découvert de l'extérieur.
 
@@ -130,4 +132,4 @@ Relevé public (Google Public DNS), non exhaustif : un sous-domaine non interrog
 Absents : AAAA, MX (aucune messagerie sur le domaine), TXT (ni SPF, ni vérification Search Console, ni `_vercel`), CAA, `_dmarc`, `mail`, `ftp`, `autodiscover`.
 **DNSSEC : désactivé** (aucun DS chez l'Afnic, aucune DNSKEY).
 
-Conséquences pour la phase 2 : zone très simple (2 enregistrements utiles), aucun e-mail à préserver ; DNSSEC désactivé, donc rien à désactiver avant le changement de serveurs de noms ; les TTL de 300 s permettent un retour arrière rapide. Reste à confirmer, depuis le compte Hostinger titulaire, qu'aucun autre enregistrement n'existe.
+Conséquences pour la phase 2 : zone très simple (2 enregistrements utiles), aucun e-mail à préserver ; DNSSEC désactivé, donc rien à désactiver avant le changement de serveurs de noms ; les TTL de 300 s permettent un retour arrière rapide. Confirmé depuis le compte titulaire : aucun autre enregistrement. Le changement de serveurs de noms se fera depuis ce compte (onglet DNS / Serveurs de noms).
