@@ -1,6 +1,6 @@
 # Migration Vercel → Cloudflare Pages — plan (27/11/2026)
 
-**Statut : phase 1 (27/11/2026) et phase 2 (29/11/2026) réalisées. Phases 3 et 4 non autorisées.** Branche `feat/cloudflare-pages` (issue de `feat/imd-website-redesign`). Zone DNS préparée mais inactive (serveurs de noms inchangés), aucun domaine personnalisé, aucune fusion dans `main`, aucune dépense.
+**Statut : phases 1 et 2 réalisées, version finale prête (29/11/2026). Phase 3 (fusion + serveurs de noms) en attente du feu vert.** Branche `feat/cloudflare-pages` (issue de `feat/imd-website-redesign`). Zone DNS préparée mais inactive (serveurs de noms inchangés), aucun domaine personnalisé, aucune fusion dans `main`, aucune dépense.
 
 ## 1. Audit du compte Cloudflare (lecture seule, complet)
 
@@ -149,3 +149,31 @@ Conséquences pour la phase 2 : zone très simple (2 enregistrements utiles), au
 - Statut de la zone : **en attente** (« Pending Nameserver Update »). Elle ne répond qu'aux requêtes adressées directement aux serveurs Cloudflare ; le public continue d'utiliser la zone Hostinger. Aucun impact sur le site en ligne.
 - Réglages laissés par défaut à la création : politiques de robots IA « Autoriser » et « Bot Preference Sync » activé. Sans effet tant que les enregistrements sont en « DNS uniquement » ; à revoir avant tout passage en proxy.
 - **Échéance** : selon la documentation Cloudflare, une zone restée en attente 28 jours est supprimée automatiquement, soit vers le **27/12/2026**. Passé ce délai, il suffira de la recréer (2 enregistrements).
+
+## 10. Version finale et contrôles avant bascule (29/11/2026)
+
+**Validations** : tous les points en attente validés par le dirigeant le 29/11/2026 (photo, logos, mentions légales, registre, visuels, robots IA). Détail : `docs/autorisations.md` et `docs/MISE-EN-PRODUCTION.md`.
+
+**Modifications de la version finale** (branche `feat/cloudflare-pages`) :
+- Mentions légales : registre des transporteurs (licence communautaire n° 2026 11 0003253, valable jusqu'au 16/10/2036) ; hébergeur Cloudflare, Inc. (mentions légales et politique de confidentialité) ; données légales marquées comme vérifiées.
+- Production : en-tête `X-Robots-Tag: noindex` sur l'adresse technique `imdtransport.pages.dev` uniquement, pour éviter un doublon indexé ; `imdtransport.fr` reste indexable.
+
+**Contrôles exécutés sur le build de production** (`CF_PAGES=1 CF_PAGES_BRANCH=main`, émulateur officiel `wrangler pages dev`) : 13 pages générées, contrôle automatique sans problème ; pages en `index, follow`, `robots.txt` et `sitemap.xml` de production ; CSP, HSTS, `X-Frame-Options`, `Permissions-Policy` présents ; 6 redirections en **301** vers la bonne cible (code vérifié), `.html` → 308 vers l'URL propre, page inconnue en 404 ; 57/57 tests de parcours et formulaire, 61/61 tests d'autocomplétion ; axe-core 0 violation sur 12 pages × 2 largeurs ; aucune requête tierce au chargement.
+
+## 11. Phase 3 — déroulé prévu (à lancer uniquement sur feu vert)
+
+Ordre conçu pour que le site reste servi à chaque étape.
+
+1. **Fusion** de `feat/cloudflare-pages` dans `main` (pull request GitHub). Effets : Cloudflare construit la production sur `imdtransport.pages.dev` ; Vercel, toujours relié au dépôt, publie aussi la nouvelle version sur `imdtransport.fr` (même contenu) tant que les serveurs de noms n'ont pas changé.
+2. **Contrôle** de `https://imdtransport.pages.dev` : pages, formulaire, en-têtes, `X-Robots-Tag: noindex`.
+3. **Pages → Domaines personnalisés** : ajouter `imdtransport.fr` puis `www.imdtransport.fr`. Cloudflare remplace les deux enregistrements Vercel de la zone (encore inactive) par des enregistrements vers Pages. Sans effet public tant que les serveurs de noms n'ont pas changé.
+4. **Règle de redirection** de zone `www` → `https://imdtransport.fr` (301, chemin et paramètres conservés), offre Free.
+5. Zone : désactiver « Bot Preference Sync » pour que le `robots.txt` du site reste celui publié (robots IA autorisés, choix validé).
+6. **Hostinger (compte titulaire)** : remplacer `lunar.dns-parking.com` / `solar.dns-parking.com` par `joyce.ns.cloudflare.com` / `tate.ns.cloudflare.com`. DNSSEC déjà désactivé.
+7. Attendre l'activation de la zone (en général 1 à 2 h, jusqu'à 24 h), puis vérifier : zone « Active », deux domaines personnalisés « Actif », certificats HTTPS émis.
+8. **Contrôles finaux** sur `https://imdtransport.fr` et `https://www.imdtransport.fr` : accueil, prestations, redirections 301, 404, `robots.txt`, `sitemap.xml`, en-têtes, formulaire WhatsApp/e-mail, autocomplétion IGN.
+9. **Après** : Search Console (propriété domaine, TXT dans la zone Cloudflare, sitemap) ; garder le projet Vercel 2 semaines puis retirer le domaine et le projet.
+
+**Retour arrière** : dans la zone Cloudflare, retirer les domaines personnalisés Pages et remettre `A @ 216.198.79.1` et `CNAME www 435b8d08864d0002.vercel-dns-017.com` en « DNS uniquement » (TTL 300) ; effet en quelques minutes. Revenir aux serveurs de noms Hostinger seulement en dernier recours (propagation jusqu'à 48 h).
+
+**Échéance** : bascule à faire avant le 27/12/2026 environ (suppression automatique d'une zone restée 28 jours en attente).

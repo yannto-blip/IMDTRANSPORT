@@ -90,7 +90,7 @@ writeFileSync(join(OUT, 'robots.txt'), IS_PREVIEW ? 'User-agent: *\nDisallow: /\
 User-agent: *
 Allow: /
 
-# Robots d'entraînement de modèles IA : autorisés par défaut (choix à valider).
+# Robots d'entraînement de modèles IA : autorisés (choix validé le 29/11/2026).
 # Pour les bloquer sans affecter la recherche, décommenter les lignes ci-dessous.
 # User-agent: GPTBot
 # Disallow: /
@@ -139,6 +139,8 @@ for (const h of vc.headers) {
   hdrRules.set(path, [...(hdrRules.get(path) || []), ...h.headers.map(x => `${x.key}: ${x.value}`)]);
 }
 if (IS_PREVIEW) hdrRules.set('/*', [...(hdrRules.get('/*') || []), 'X-Robots-Tag: noindex']);
+// Production : l'adresse technique imdtransport.pages.dev sert le même contenu que imdtransport.fr → non indexée
+else hdrRules.set('https://imdtransport.pages.dev/*', ['X-Robots-Tag: noindex']);
 writeFileSync(join(OUT, '_headers'), '# Généré par build.mjs depuis vercel.json — ne pas modifier à la main\n'
   + [...hdrRules].map(([path, lines]) => `${path}\n` + lines.map(l => `  ${l}`).join('\n')).join('\n') + '\n');
 }

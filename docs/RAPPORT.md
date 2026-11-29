@@ -1,5 +1,9 @@
 # Rapport — refonte imdtransport.fr
 
+## Version finale prête pour la bascule (29/11/2026)
+
+Tous les points en attente ont été validés par le dirigeant (photo du chauffeur, logos clients, mentions légales, registre des transporteurs, logo Canva, visuels, robots IA). Mentions légales complétées (licence communautaire n° 2026 11 0003253, hébergeur Cloudflare). Hébergement retenu : Cloudflare Pages (projet `imdtransport`, zone `imdtransport.fr` préparée). Contrôles de production : 57/57 + 61/61 tests, axe-core 0 violation, redirections 301 vérifiées. Fusion dans `main` et changement des serveurs de noms : en attente du feu vert (`docs/MIGRATION-CLOUDFLARE.md`, section 11).
+
 ## Recette validée — préparation de la mise en production (27/11/2026)
 
 Le dirigeant a validé le site. Ajout d'un bloc équipe dans la section sécurité de l'accueil : photo authentique d'un chauffeur (recadrage 4:5, WebP 480/960 px, 44 et 154 Ko, aucune retouche), titre « Derrière chaque transport, des femmes et des hommes engagés. », texte fourni, signature conservée (une seule occurrence). Aucun nom ni qualification ajouté. Photo à gauche sur ordinateur, au-dessus du texte sur mobile. Tests : contrôle automatique ✓, 12 pages × 6 largeurs ✓, 57 + 61 tests de parcours ✓, axe-core 0 violation ✓, Lighthouse accueil 99/100/100/100 (LCP 0,9 s). Build de production vérifié localement (pages indexables, robots.txt et sitemap de production). Pull request vers `main` ouverte, non fusionnée — voir `docs/MISE-EN-PRODUCTION.md`.

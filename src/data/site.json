@@ -183,7 +183,7 @@
       "alt": "Chauffeur d'IMD Transport en gilet haute visibilité, posant à côté d'une nacelle sanglée sur un plateau",
       "label": "Photo — l'équipe IMD Transport",
       "illustrative": false,
-      "_comment": "Photographie authentique transmise par le dirigeant le 27/11/2026 : seulement recadrée en 4:5 et compressée, sans retouche."
+      "_comment": "Photographie authentique transmise par le dirigeant le 27/11/2026 : seulement recadrée en 4:5 et compressée, sans retouche. Droit à l'image validé par le dirigeant le 29/11/2026."
     }
   },
   "analytics": {
@@ -193,7 +193,7 @@
     "googleAdsId": ""
   },
   "legal": {
-    "_comment": "Données issues des registres publics (via societe.com). À confirmer par le dirigeant avant mise en production.",
+    "_comment": "Données vérifiées : registres publics (societe.com ; registre des transporteurs DRIEAT, liste 92 mise à jour le 27/11/2026) et validées par le dirigeant le 29/11/2026.",
     "form": "Société par actions simplifiée (SAS)",
     "capital": "30 000 €",
     "siren": "978 360 477",
@@ -203,11 +203,11 @@
     "address": "20 allée des Jonquilles, 92150 Suresnes",
     "president": "Messaouda Slama",
     "naf": "49.41B — Transports routiers de fret de proximité",
-    "transportLicence": "",
+    "transportLicence": "licence communautaire n° 2026 11 0003253, valable jusqu'au 16/10/2036",
     "host": {
-      "name": "Vercel Inc.",
-      "address": "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
-      "url": "https://vercel.com"
+      "name": "Cloudflare, Inc.",
+      "address": "101 Townsend St, San Francisco, CA 94107, États-Unis",
+      "url": "https://www.cloudflare.com"
     }
   },
   "_referencesNote": "Logos fournis par le client (fichiers transmis le 24/11/2026). Autorisation écrite d'usage de marque à obtenir auprès de chaque entreprise avant mise en production.",
@@ -232,5 +232,6 @@
       "label": "Du lundi au samedi",
       "note": "Transports planifiés"
     }
-  ]
+  ],
+  "_referencesStatus": "Logos clients : publication validée par le dirigeant le 29/11/2026."
 }
