@@ -1,6 +1,6 @@
 # Migration Vercel → Cloudflare Pages — plan (27/11/2026)
 
-**Statut : phase 1 réalisée le 27/11/2026 (projet Pages + preview). Phases 2 à 4 non autorisées.** Branche `feat/cloudflare-pages` (issue de `feat/imd-website-redesign`). Aucune zone DNS, aucun domaine personnalisé, aucune fusion dans `main`, aucune dépense.
+**Statut : phase 1 (27/11/2026) et phase 2 (29/11/2026) réalisées. Phases 3 et 4 non autorisées.** Branche `feat/cloudflare-pages` (issue de `feat/imd-website-redesign`). Zone DNS préparée mais inactive (serveurs de noms inchangés), aucun domaine personnalisé, aucune fusion dans `main`, aucune dépense.
 
 ## 1. Audit du compte Cloudflare (lecture seule, complet)
 
@@ -133,3 +133,19 @@ Absents : AAAA, MX (aucune messagerie sur le domaine), TXT (ni SPF, ni vérifica
 **DNSSEC : désactivé** (aucun DS chez l'Afnic, aucune DNSKEY).
 
 Conséquences pour la phase 2 : zone très simple (2 enregistrements utiles), aucun e-mail à préserver ; DNSSEC désactivé, donc rien à désactiver avant le changement de serveurs de noms ; les TTL de 300 s permettent un retour arrière rapide. Confirmé depuis le compte titulaire : aucun autre enregistrement. Le changement de serveurs de noms se fera depuis ce compte (onglet DNS / Serveurs de noms).
+
+## 9. Compte rendu de la phase 2 (29/11/2026)
+
+- Vérification préalable : aucune zone `imdtransport.fr` dans le compte (seul `bloomly.fr`, non modifié).
+- Zone **`imdtransport.fr` ajoutée en offre Free** (0 $, aucun moyen de paiement) dans le compte `02de78bf7e23f7d7ce917c82bdfe2a6c`, le même que le projet Pages `imdtransport`. Import choisi : **saisie manuelle** (pas d'analyse automatique), pour maîtriser chaque enregistrement.
+- Enregistrements saisis et comparés à l'export Hostinger :
+
+| Type | Nom | Valeur Cloudflare | Valeur Hostinger | Proxy | TTL | Identique |
+|---|---|---|---|---|---|---|
+| A | imdtransport.fr | 216.198.79.1 | 216.198.79.1 | DNS uniquement | 300 (5 min) | oui |
+| CNAME | www.imdtransport.fr | 435b8d08864d0002.vercel-dns-017.com | 435b8d08864d0002.vercel-dns-017.com | DNS uniquement | 300 (5 min) | oui |
+
+- **Serveurs de noms attribués par Cloudflare : `joyce.ns.cloudflare.com` et `tate.ns.cloudflare.com`.** À saisir chez Hostinger en phase 3 seulement, à la place de `lunar.dns-parking.com` et `solar.dns-parking.com`.
+- Statut de la zone : **en attente** (« Pending Nameserver Update »). Elle ne répond qu'aux requêtes adressées directement aux serveurs Cloudflare ; le public continue d'utiliser la zone Hostinger. Aucun impact sur le site en ligne.
+- Réglages laissés par défaut à la création : politiques de robots IA « Autoriser » et « Bot Preference Sync » activé. Sans effet tant que les enregistrements sont en « DNS uniquement » ; à revoir avant tout passage en proxy.
+- **Échéance** : selon la documentation Cloudflare, une zone restée en attente 28 jours est supprimée automatiquement, soit vers le **27/12/2026**. Passé ce délai, il suffira de la recréer (2 enregistrements).
