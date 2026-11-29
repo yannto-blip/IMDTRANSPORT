@@ -1,6 +1,6 @@
 # Migration Vercel → Cloudflare Pages — plan (27/11/2026)
 
-**Statut : phases 1 et 2 réalisées, version finale prête (29/11/2026). Phase 3 (fusion + serveurs de noms) en attente du feu vert.** Branche `feat/cloudflare-pages` (issue de `feat/imd-website-redesign`). Zone DNS préparée mais inactive (serveurs de noms inchangés), aucun domaine personnalisé, aucune fusion dans `main`, aucune dépense.
+**Statut : migration terminée le 29/11/2026. imdtransport.fr est servi par Cloudflare Pages. Vercel conservé pour le retour arrière.** Branche `feat/cloudflare-pages` (issue de `feat/imd-website-redesign`). Zone DNS préparée mais inactive (serveurs de noms inchangés), aucun domaine personnalisé, aucune fusion dans `main`, aucune dépense.
 
 ## 1. Audit du compte Cloudflare (lecture seule, complet)
 
@@ -177,3 +177,36 @@ Ordre conçu pour que le site reste servi à chaque étape.
 **Retour arrière** : dans la zone Cloudflare, retirer les domaines personnalisés Pages et remettre `A @ 216.198.79.1` et `CNAME www 435b8d08864d0002.vercel-dns-017.com` en « DNS uniquement » (TTL 300) ; effet en quelques minutes. Revenir aux serveurs de noms Hostinger seulement en dernier recours (propagation jusqu'à 48 h).
 
 **Échéance** : bascule à faire avant le 27/12/2026 environ (suppression automatique d'une zone restée 28 jours en attente).
+
+## 12. Compte rendu de la phase 3 — bascule (29/11/2026)
+
+Autorisée par Yann le 29/11/2026 à 15:16.
+
+| Heure | Action |
+|---|---|
+| 15:17 | Fusion de `feat/cloudflare-pages` dans `main` (commit `4797aa2`). Build de production Cloudflare réussi (`imdtransport.pages.dev`) ; Vercel a aussi publié la nouvelle version sur le domaine (continuité). |
+| 15:18 | Règle de redirection de zone : `https://www.imdtransport.fr/*` → `https://imdtransport.fr/${1}`, 301, chaîne de requête conservée. |
+| 15:20 | Hostinger (compte titulaire) : serveurs de noms remplacés par `joyce.ns.cloudflare.com` et `tate.ns.cloudflare.com`. Registre Afnic à jour à 15:20. |
+| ≈15:45 | Zone `imdtransport.fr` **active** sur Cloudflare. |
+| 15:48 | Pages → domaines personnalisés `imdtransport.fr` et `www.imdtransport.fr` : enregistrements Vercel remplacés par `CNAME imdtransport.pages.dev` (proxy). Les deux domaines « Actif, SSL activé » en quelques minutes. |
+| 15:49 | AI Crawl Control : **Bot Preference Sync désactivé** (Cloudflare n'ajoute rien au `robots.txt`). |
+
+**Écart au plan** : Cloudflare refuse de rattacher un domaine apex à Pages tant que la zone n'est pas active ; les serveurs de noms ont donc été changés avant le rattachement. Aucune coupure : pendant l'attente, la zone renvoyait vers Vercel, qui servait déjà la nouvelle version.
+
+**Contrôles via Cloudflare** (navigateur passant par le réseau Cloudflare, point de présence CDG, TLS 1.3, HTTP/2 ; `server: cloudflare`, `cf-ray` présent) :
+- HTTPS valide sur `imdtransport.fr` et `www.imdtransport.fr` ; `http://www.imdtransport.fr/zones-intervention?x=1` aboutit à `https://imdtransport.fr/zones-intervention?x=1`.
+- 12 pages en 200, **aucun `X-Robots-Tag`**, balise `index, follow` ; page inconnue en 404 (`noindex`) ; `_headers` et `_redirects` non publics.
+- 6 anciennes URL redirigées vers la bonne cible ; `.html` → URL propre.
+- En-têtes : CSP (avec `data.geopf.fr`), HSTS 2 ans, `X-Frame-Options: DENY`, `Permissions-Policy`, `nosniff`.
+- `robots.txt` identique au fichier du site : `User-agent: *` / `Allow: /`, robots IA autorisés (lignes de blocage commentées), `Sitemap: https://imdtransport.fr/sitemap.xml`.
+- `sitemap.xml` : 12 URL, toutes sur `https://imdtransport.fr`.
+- Mentions légales : licence communautaire n° 2026 11 0003253 et hébergeur Cloudflare, Inc. présents.
+- Formulaire : autocomplétion IGN réelle (2 requêtes, coordonnées GPS), liens `wa.me/33688494533` et `mailto:imdtransport92@gmail.com` construits avec liens Google Maps (ouverture interceptée, rien envoyé) ; aucune requête tierce au chargement.
+- `imdtransport.pages.dev` : `X-Robots-Tag: noindex` (contrôlé après la fusion).
+- DNS publics (Cloudflare 1.1.1.1, Google 8.8.8.8) : `imdtransport.fr` et `www` résolus vers Cloudflare (104.21.85.248, 172.67.212.252, IPv6 2606:4700::).
+
+**Propagation** : certains résolveurs (dont celui de la box de Yann) gardent encore en cache les anciens serveurs Hostinger (TTL jusqu'à 24 h) et envoient vers Vercel, qui sert la même version. Aucune action requise.
+
+**Retour arrière** (non utilisé) : retirer les deux domaines personnalisés Pages, remettre `A @ 216.198.79.1` et `CNAME www 435b8d08864d0002.vercel-dns-017.com` en « DNS uniquement ». Projet Vercel conservé.
+
+**Reste à faire (hors phase 3)** : Search Console (propriété domaine via TXT dans la zone Cloudflare, soumission du sitemap) ; après 2 semaines sans incident, retirer le domaine du projet Vercel ; Hostinger conserve encore une copie de l'ancienne zone (sans effet, peut rester).
