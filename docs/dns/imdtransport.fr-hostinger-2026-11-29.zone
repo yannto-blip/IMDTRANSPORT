@@ -1,0 +1,10 @@
+; Zone imdtransport.fr — relevé de l'éditeur DNS Hostinger (compte titulaire), 29/11/2026, lecture seule
+; Serveurs de noms : lunar.dns-parking.com, solar.dns-parking.com (Hostinger)
+; DNSSEC : désactivé (aucune clé configurée chez Hostinger, aucun DS chez l'Afnic)
+; Redirections Hostinger : aucune. Historique : 2 mises à jour le 24/11/2026.
+; Format BIND, importable dans Cloudflare (DNS > Enregistrements > Importer).
+; Les enregistrements NS/SOA ne sont pas à importer : Cloudflare fournit les siens.
+$ORIGIN imdtransport.fr.
+$TTL 300
+@     300  IN  A      216.198.79.1
+www   300  IN  CNAME  435b8d08864d0002.vercel-dns-017.com.
