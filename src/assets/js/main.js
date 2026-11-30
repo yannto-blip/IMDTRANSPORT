@@ -6,12 +6,13 @@
   /* ---------- Menu mobile ---------- */
   var toggle = d.querySelector('[data-nav-toggle]');
   var nav = d.querySelector('[data-nav]');
-  function closeNav() { if (!nav) return; nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
+  function closeNav() { if (!nav) return; nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); d.documentElement.classList.remove('nav-open'); }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!open));
       nav.classList.toggle('open', !open);
+      d.documentElement.classList.toggle('nav-open', !open);
     });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { closeNav(); toggle.focus(); } });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });

@@ -80,7 +80,10 @@ main:focus { outline: none; }
 .hero-txt .quote-link, .phero .quote-link { display: table; margin-top: 18px; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(8px); }
+/* Pas de backdrop-filter sur mobile : il ferait de l'en-tête le bloc conteneur du menu
+   en position fixe, qui serait alors tronqué à la hauteur de l'en-tête. */
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--white); border-bottom: 1px solid var(--line); }
+html.nav-open { overflow: hidden; }
 .hdr { display: flex; align-items: center; justify-content: space-between; height: var(--hdr-h); gap: 16px; }
 .brand { text-decoration: none; display: inline-flex; align-items: center; flex: none; }
 .logo-img { height: 64px; width: auto; }
@@ -108,6 +111,7 @@ main:focus { outline: none; }
 .nav-cta .btn { width: 100%; }
 
 @media (min-width: 1140px) {
+  .site-header { background: rgba(255,255,255,.97); backdrop-filter: saturate(1.4) blur(8px); }
   .nav-toggle { display: none; }
   .nav { position: static; display: flex; align-items: center; gap: 18px; padding: 0; overflow: visible; background: none; }
   .nav-list { display: flex; align-items: center; gap: 2px; }
